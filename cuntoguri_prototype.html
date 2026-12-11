@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CuntoGuri — hel cunto guri lagu diyaariyey ama soo bandhig cuntadaada.">
+<title>CuntoGuri | Cunto guri, si fudud</title>
+<style>
+:root{--g:#176b4d;--gd:#104b37;--mint:#eaf4ed;--ink:#19251f;--muted:#6c7972;--cream:#fbfaf7;--line:#e8ece8;--gold:#f3b56b;--white:#fff;--shadow:0 12px 35px #183c2910}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--g);font-weight:900;font-size:22px;letter-spacing:-.7px}.logo{width:42px;height:42px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:23px}
+.navlinks{display:flex;gap:23px}.navlinks a{font-size:14px;text-decoration:none;color:var(--muted);font-weight:700}.navlinks a:hover{color:var(--g)}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;transition:.18s}.primary{background:var(--g);color:white}.primary:hover{background:var(--gd);transform:translateY(-1px)}.soft{background:var(--mint);color:var(--g)}.white{background:#fff;color:var(--g)}
+main{max-width:1160px;margin:auto;padding:28px 22px 65px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;background:linear-gradient(120deg,#edf5ee,#f7f0e6);padding:38px;border-radius:28px;overflow:hidden}
+.kicker{display:inline-flex;gap:8px;align-items:center;color:var(--g);font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:clamp(37px,5.3vw,59px);line-height:1.04;letter-spacing:-2.7px;margin:14px 0 16px}h1 em{font-style:normal;color:var(--g)}
+.hero p{max-width:500px;color:#5e6d64;line-height:1.75;margin:0 0 23px}.heroactions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-photo{height:320px;border-radius:23px;overflow:hidden;position:relative;background:#e6d5bc}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-label{position:absolute;bottom:15px;left:15px;right:15px;padding:13px 16px;background:#fffffff0;border-radius:13px;font-size:13px;font-weight:850;color:var(--g);box-shadow:var(--shadow)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#637168;font-size:12px;font-weight:700}.trust span{display:flex;align-items:center;gap:6px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:36px 0 17px}.sectionhead h2{font-size:26px;letter-spacing:-.8px;margin:0}.sectionhead p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.searchbar{display:grid;grid-template-columns:1fr 190px auto;gap:10px;margin-bottom:14px}.field{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;outline:none;color:var(--ink)}.field:focus{border-color:var(--g);box-shadow:0 0 0 3px #176b4d18}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.chip{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:750}.chip.active{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 15px 35px #183c2918}
+.foodphoto{height:185px;position:relative;background:#eee;overflow:hidden}.foodphoto img{width:100%;height:100%;object-fit:cover;display:block}.foodphoto .emoji{height:100%;display:grid;place-items:center;font-size:76px;background:linear-gradient(135deg,#f4e6d5,#e3efe5)}.tag{position:absolute;left:12px;top:12px;background:#ffffffed;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:850;color:var(--g)}
+.cardbody{padding:15px}.cardtop{display:flex;justify-content:space-between;align-items:start;gap:8px}.card h3{margin:0;font-size:17px}.price{font-weight:900;color:var(--g);white-space:nowrap}.meta{font-size:12px;color:var(--muted);margin:8px 0 12px}.sellerline{display:flex;align-items:center;gap:9px;margin:12px 0}.avatar{width:33px;height:33px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center;font-weight:900}.sellerline strong{font-size:12px;display:block}.sellerline small{font-size:11px;color:var(--muted)}.cardactions{display:flex;gap:8px}.cardactions .btn{flex:1;padding:10px 8px;font-size:12px}.empty{grid-column:1/-1;padding:36px;text-align:center;border:1px dashed #cbd8ce;border-radius:17px;background:white;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}.step .num{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center;font-weight:900}.step b{display:block;margin:12px 0 6px}.step p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+.cta{margin-top:36px;background:var(--gd);color:#fff;padding:28px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{margin:0;font-size:24px}.cta p{color:#d2e2d8;margin:7px 0 0;font-size:14px}
+.notice{margin-top:18px;padding:14px 16px;border-radius:13px;background:#fff8e9;border:1px solid #f3e2c2;color:#76552a;font-size:12px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:13px}
+dialog{border:0;border-radius:21px;padding:0;width:min(590px,calc(100% - 26px));box-shadow:0 25px 80px #10251b55}dialog::backdrop{background:#0b1a13a8}.modal{padding:23px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modalhead h2{margin:0;font-size:22px}.close{border:0;border-radius:9px;background:#f0f3f0;padding:8px 11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formrow{display:flex;flex-direction:column;gap:6px}.formrow.full{grid-column:1/-1}.formrow label{font-size:12px;font-weight:850}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0}
+.profile-head{display:flex;gap:13px;align-items:center;background:var(--mint);padding:16px;border-radius:15px;margin-bottom:14px}.profile-avatar{width:54px;height:54px;border-radius:17px;background:var(--g);color:white;display:grid;place-items:center;font-size:22px;font-weight:900}.profile-head h3{margin:0 0 4px}.profile-head p{margin:0;color:var(--muted);font-size:12px}.profile-detail{font-size:14px;line-height:1.7;color:#56645c}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:27px}.hero-photo{height:245px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.how{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr 1fr}.searchbar button{grid-column:1/-1}}
+@media(max-width:520px){main{padding:19px 14px 48px}.nav{padding:11px 14px}.grid{grid-template-columns:1fr}.foodphoto{height:205px}.hero{padding:22px}.hero-photo{height:205px}.sectionhead{align-items:flex-start;flex-direction:column}.cta{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.formrow.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="brand"><div class="logo">🍲</div>CuntoGuri</div>
+ <nav class="navlinks"><a href="#cuntada">Cuntooyinka</a><a href="#sida">Sida uu u shaqeeyo</a><a href="#iibiyaha">Iibiye noqo</a></nav>
+ <button class="btn primary" id="openForm">+ Ku dar cuntadaada</button>
+</div></header>
+<main>
+<section class="hero">
+ <div><div class="kicker">🥘 Cunto guri • Bulshadaada</div>
+  <h1>Cunto macaan,<br><em>guri lagu diyaariyey.</em></h1>
+  <p>Ka hel cunto guri lagu sameeyey dadka kuu dhow. Haddii aad cunto diyaariso, ku soo bandhig CuntoGuri si macaamiishu si fudud kuu helaan.</p>
+  <div class="heroactions"><button class="btn primary" onclick="document.getElementById('cuntada').scrollIntoView({behavior:'smooth'})">Eeg cuntooyinka ↓</button><button class="btn white" onclick="document.getElementById('iibiyaha').scrollIntoView({behavior:'smooth'})">Wax iibso</button></div>
+  <div class="trust"><span>✓ Xiriir toos ah</span><span>✓ Qiime cad</span><span>✓ Adeeg maxalli ah</span></div>
+ </div>
+ <div class="hero-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Cunto diyaarsan" onerror="this.style.display='none'"><div class="photo-label">Cuntada aad jeceshahay, dadka kuu dhow.</div></div>
+</section>
+
+<section id="cuntada">
+ <div class="sectionhead"><div><h2>Baadh cuntooyinka</h2><p>Dooro cuntada, eeg qiimaha, kadibna la xiriir diyaariyaha.</p></div><span id="count" class="kicker"></span></div>
+ <div class="searchbar"><input id="search" class="field" placeholder="Raadi cunto, diyaariye ama magaalo..." aria-label="Raadi cunto">
+  <select id="area" class="field" aria-label="Dooro magaalada"><option value="">Magaalo kasta</option><option>Mogadishu</option><option>Hargeisa</option><option>Garowe</option><option>Kismayo</option><option>Baidoa</option><option>Other</option></select>
+  <button class="btn soft" id="clear">Nadiifi</button>
+ </div>
+ <div class="filters" id="filters"><button class="chip active" data-cat="Dhammaan">Dhammaan</button><button class="chip" data-cat="Bariis">Bariis</button><button class="chip" data-cat="Baasto">Baasto</button><button class="chip" data-cat="Quraac">Quraac</button><button class="chip" data-cat="Macmacaan">Macmacaan</button><button class="chip" data-cat="Kale">Kale</button></div>
+ <div class="grid" id="foodGrid"></div>
+</section>
+
+<section id="sida">
+ <div class="sectionhead"><div><h2>Sida CuntoGuri u shaqeeyo</h2><p>Dalabku si toos ah ayuu adiga iyo diyaariyaha idiin dhex marayaa.</p></div></div>
+ <div class="how">
+  <div class="step"><div class="num">01</div><b>Raadi cunto</b><p>Ka dhex dooro cuntooyinka, qiimaha iyo magaalada laga heli karo.</p></div>
+  <div class="step"><div class="num">02</div><b>La xiriir diyaariyaha</b><p>WhatsApp kula xiriir qofka cuntada sameeya si aad u weydiiso faahfaahin.</p></div>
+  <div class="step"><div class="num">03</div><b>Heshiis oo dalbo</b><p>Adiga iyo iibiyuhu si toos ah uga heshiiya lacagta, waqtiga iyo keenista.</p></div>
+ </div>
+</section>
+
+<section class="cta" id="iibiyaha"><div><h2>Ma diyaarisaa cunto guri?</h2><p>Ku soo bandhig cuntadaada si macaamiishu kuu helaan.</p></div><button class="btn white" id="openForm2">Soo bandhig cuntadaada</button></section>
+<div class="notice"><strong>Ogow:</strong> CuntoGuri hadda waa nooc tijaabo ah. Xogta aad geliso waxay ku kaydsanaysaa qalabkaaga oo keliya. Si cuntooyinka iibiyeyaasha kala duwan qof walba ugu muuqdaan, waxaa loo baahan doonaa hab xogta online loogu wadaago. Hubi nadaafadda cuntada, qiimaha, iyo kalsoonida iibiyaha ka hor dalabka.</div>
+</main>
+<footer>© 2026 CuntoGuri · Cunto guri, si fudud.</footer>
+
+<dialog id="listingDialog"><form class="modal" id="listingForm">
+ <div class="modalhead"><h2>Ku dar cuntadaada</h2><button type="button" class="close" id="closeForm">✕</button></div>
+ <div class="formgrid">
+  <div class="formrow"><label for="dish">Magaca cuntada *</label><input class="field" id="dish" required placeholder="Bariis iyo digaag"></div>
+  <div class="formrow"><label for="price">Qiimaha (USD) *</label><input class="field" id="price" type="number" min=".01" step=".01" required placeholder="5"></div>
+  <div class="formrow"><label for="category">Qaybta *</label><select class="field" id="category"><option>Bariis</option><option>Baasto</option><option>Quraac</option><option>Macmacaan</option><option>Kale</option></select></div>
+  <div class="formrow"><label for="city">Magaalada *</label><select class="field" id="city"><option>Mogadishu</option><option>Hargeisa</option><option>Garowe</option><option>Kismayo</option><option>Baidoa</option><option>Other</option></select></div>
+  <div class="formrow"><label for="seller">Magaca diyaariyaha *</label><input class="field" id="seller" required placeholder="Magacaaga"></div>
+  <div class="formrow"><label for="phone">WhatsApp + country code *</label><input class="field" id="phone" required inputmode="tel" placeholder="25261XXXXXXX"></div>
+  <div class="formrow full"><label for="photo">Xiriirka sawirka cuntada (ikhtiyaari)</label><input class="field" id="photo" type="url" placeholder="https://..."></div>
+  <div class="formrow full"><label for="description">Faahfaahin</label><textarea class="field" id="description" rows="2" placeholder="Tusaale: Dalab horay u sii samee..."></textarea></div>
+ </div>
+ <p class="hint">Xogta waxaa lagu kaydinayaa browser-kan oo keliya. Ku qor WhatsApp lambarka oo ay ku jirto country code, tusaale 25261XXXXXXX.</p>
+ <button class="btn primary" style="width:100%" type="submit">Kaydi cuntada</button>
+</form></dialog>
+
+<dialog id="profileDialog"><div class="modal"><div class="modalhead"><h2>Faahfaahinta diyaariyaha</h2><button class="close" id="closeProfile">✕</button></div><div id="profileContent"></div></div></dialog>
+<script>
+const samples=[
+{id:1,name:"Bariis iyo digaag",price:5,category:"Bariis",city:"Mogadishu",seller:"Tusaale — Ayaan",phone:"",desc:"Cunto tusaale ah. Ku beddel xog iibiyaha dhabta ah.",emoji:"🍛",photo:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80"},
+{id:2,name:"Baasto suugo leh",price:4,category:"Baasto",city:"Hargeisa",seller:"Tusaale — Hodan",phone:"",desc:"Cunto tusaale ah.",emoji:"🍝",photo:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80"},
+{id:3,name:"Quraac canjeero",price:3,category:"Quraac",city:"Mogadishu",seller:"Tusaale — Sahra",phone:"",desc:"Quraac tusaale ah.",emoji:"🥞",photo:""},
+{id:4,name:"Sambuus",price:2,category:"Kale",city:"Garowe",seller:"Tusaale — Fadumo",phone:"",desc:"Cunto fudud tusaale ah.",emoji:"🥟",photo:""},
+{id:5,name:"Macmacaan",price:3,category:"Macmacaan",city:"Kismayo",seller:"Tusaale — Maryan",phone:"",desc:"Macmacaan tusaale ah.",emoji:"🍮",photo:""},
+{id:6,name:"Bariis Soomaali",price:6,category:"Bariis",city:"Baidoa",seller:"Tusaale — Nimco",phone:"",desc:"Cunto tusaale ah.",emoji:"🍚",photo:""}
+];
+let listings=JSON.parse(localStorage.getItem("cuntoguri-v2")||"[]");
+let category="Dhammaan";
+const grid=document.getElementById("foodGrid");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ const term=document.getElementById("search").value.trim().toLowerCase(),city=document.getElementById("area").value;
+ const foods=[...listings,...samples].filter(x=>(category==="Dhammaan"||x.category===category)&&(!city||x.city===city)&&(!term||[x.name,x.seller,x.city,x.category].join(" ").toLowerCase().includes(term)));
+ document.getElementById("count").textContent=foods.length+" cunto";
+ grid.innerHTML="";
+ if(!foods.length){grid.innerHTML='<div class="empty">Cunto lama helin. Beddel raadinta ama ku dar cunto cusub.</div>';return}
+ foods.forEach(f=>{
+  const card=document.createElement("article");card.className="card";
+  const pic=document.createElement("div");pic.className="foodphoto";
+  if(f.photo){const img=document.createElement("img");img.src=f.photo;img.alt=f.name;img.loading="lazy";img.onerror=()=>{pic.innerHTML='<div class="emoji">'+(f.emoji||"🍽️")+'</div>'};pic.append(img)}else pic.innerHTML='<div class="emoji">'+(f.emoji||"🍽️")+'</div>';
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=f.category;pic.append(tag);
+  const body=document.createElement("div");body.className="cardbody";
+  const top=document.createElement("div");top.className="cardtop";const h=document.createElement("h3");h.textContent=f.name;const price=document.createElement("span");price.className="price";price.textContent="$"+Number(f.price).toFixed(2);top.append(h,price);
+  const meta=document.createElement("div");meta.className="meta";meta.textContent="📍 "+f.city;
+  const seller=document.createElement("div");seller.className="sellerline";seller.innerHTML='<div class="avatar">'+esc((f.seller||"C").trim().charAt(0).toUpperCase())+'</div><div><strong>'+esc(f.seller)+'</strong><small>Diyaariyaha cuntada</small></div>';
+  const actions=document.createElement("div");actions.className="cardactions";
+  const profile=document.createElement("button");profile.className="btn soft";profile.textContent="Faahfaahin";profile.onclick=()=>showProfile(f);
+  const contact=document.createElement("button");contact.className="btn primary";contact.textContent=f.phone?"WhatsApp":"Tusaale";contact.disabled=!f.phone;contact.onclick=()=>window.open("https://wa.me/"+f.phone.replace(/\D/g,"")+"?text="+encodeURIComponent("Salaan, waxaan xiiseynayaa "+f.name+" ee CuntoGuri."),"_blank");
+  actions.append(profile,contact);body.append(top,meta,seller,actions);card.append(pic,body);grid.append(card);
+ });
+}
+function showProfile(f){
+ const phone=f.phone?'<a class="btn primary" style="display:inline-block;text-decoration:none;margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/'+esc(f.phone.replace(/\D/g,""))+'?text='+encodeURIComponent("Salaan, waxaan ka arkay CuntoGuri.")+'">WhatsApp kala xiriir</a>':'<p class="hint">Tani waa xog tusaale ah; lambar xiriir lama gelin.</p>';
+ document.getElementById("profileContent").innerHTML='<div class="profile-head"><div class="profile-avatar">'+esc((f.seller||"C").charAt(0).toUpperCase())+'</div><div><h3>'+esc(f.seller)+'</h3><p>📍 '+esc(f.city)+' · '+esc(f.category)+'</p></div></div><div class="profile-detail"><strong>Cuntada:</strong> '+esc(f.name)+'<br><strong>Qiimaha:</strong> $'+Number(f.price).toFixed(2)+'<br><strong>Faahfaahin:</strong> '+esc(f.desc||"Faahfaahin dheeraad ah lama bixin.")+'</div>'+phone;
+ document.getElementById("profileDialog").showModal();
+}
+document.getElementById("filters").onclick=e=>{if(!e.target.matches("[data-cat]"))return;category=e.target.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===e.target));render()};
+document.getElementById("search").oninput=render;document.getElementById("area").onchange=render;
+document.getElementById("clear").onclick=()=>{document.getElementById("search").value="";document.getElementById("area").value="";category="Dhammaan";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Dhammaan"));render()};
+const listingDialog=document.getElementById("listingDialog");const open=()=>listingDialog.showModal();
+document.getElementById("openForm").onclick=open;document.getElementById("openForm2").onclick=open;document.getElementById("closeForm").onclick=()=>listingDialog.close();document.getElementById("closeProfile").onclick=()=>document.getElementById("profileDialog").close();
+document.getElementById("listingForm").onsubmit=e=>{
+ e.preventDefault();const phone=document.getElementById("phone").value.replace(/\D/g,"");
+ if(phone.length<9){alert("Fadlan geli WhatsApp sax ah oo leh country code.");return}
+ const item={id:Date.now(),name:document.getElementById("dish").value.trim(),price:Number(document.getElementById("price").value),category:document.getElementById("category").value,city:document.getElementById("city").value,seller:document.getElementById("seller").value.trim(),phone,photo:document.getElementById("photo").value.trim(),desc:document.getElementById("description").value.trim(),emoji:"🍽️"};
+ listings.unshift(item);localStorage.setItem("cuntoguri-v2",JSON.stringify(listings));e.target.reset();listingDialog.close();render();document.getElementById("cuntada").scrollIntoView({behavior:"smooth"});
+};
+render();
+</script>
+</body></html>
